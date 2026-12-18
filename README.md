@@ -67,7 +67,7 @@ lean IndependentCheck.lean
 ## Limitations
 
 - The claim is the existence of this one design. Nothing is claimed about resolvability or about any other type. That Forbes's Theorem 1.2 then has no open case with $g = 3$ is his theorem combined with this design; his paper was not re-verified here.
-- No claim of priority. On 18 December 2026 we searched arXiv (the last twelve months and Forbes's papers), Forbes's [supplement of direct constructions](https://arxiv.org/abs/2211.14124), works citing the papers above (OpenAlex, Crossref), Zenodo and GitHub, and found no earlier construction. zbMATH and MathSciNet were not searched, and some possibly related papers were seen only as abstracts. If you know of an earlier construction, please open an issue.
+- No claim of priority. On 18 December 2026 we searched arXiv (the last twelve months and Forbes's papers), Forbes's [supplement of direct constructions](https://arxiv.org/abs/2211.14124), works citing the papers above (OpenAlex, Crossref), zbMATH Open (titles and keywords, 2022 to 2026), Zenodo and GitHub, and found no earlier construction. MathSciNet was not searched, and some possibly related papers were seen only as abstracts. If you know of an earlier construction, please open an issue.
 - The Lean files contain the 13 rows themselves and do not read `recipe.txt` or `blocks.txt`. The Python programs are what tie the text files to the recipe.
 - Every Lean theorem here except `Seating.encoded` is proved by `native_decide` and so trusts Lean's compiled evaluator. `Seating.encoded` does not, but it checks an encoded statement whose meaning is argued in prose.
 - There has been no human peer review.
