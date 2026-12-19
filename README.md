@@ -10,6 +10,12 @@ This repository holds group divisible designs with block size 5 and index 1 (5-G
 | $14^{11}, 18^{11}, 22^{11}, 26^{11}, 38^{11}, 58^{11}$ ($22^{11}$ known from Ling 1996) | 154–638 | 11 of size $g$ | 35,684 total | [eleven-groups/](eleven-groups/) |
 | $10^{7}, 10^{27}, 10^{39}, 10^{47}$ and $50^{27}$ | 70–1,350 | 7, 27, 39 or 47 of size 10; 27 of size 50 | 109,690 total | [groups-of-ten/](groups-of-ten/) |
 
+## No 5-GDD of type $2^{15}$ exists
+
+On 30 points, **41 is the maximum number of groups of five with no repeated pair**, equivalently $A(30,8,5)=41$. With 42 groups, each person would meet 28 others and miss exactly one partner. The 15 missing pairs would form the groups of a 5-GDD of type $2^{15}$.
+
+The [computer-assisted proof](type-2-15/PROOF.md) rules this out. Lean 4.9.0 reduces the problem to 29 cases. Two separately written C++ programs exclude all 29 cases outside Lean. The [reproduction guide](type-2-15/) includes Bluskov's example attaining 41, both checks and their limitations. There has been no human peer review.
+
 ## A 5-GDD of type 3^65
 
 Take 195 people in 65 teams of three. They can be seated in 1,872 groups of five so that any two people from different teams sit together exactly once, and two teammates never sit together. Everyone sits in 48 groups.
@@ -92,7 +98,7 @@ The folders [type-2-95/](type-2-95/) and [type-2-115/](type-2-115/) hold, for ea
 
 ### Why these cases
 
-Among the possible exceptions of Forbes's Theorem 1.2 (pages 2 and 3 of the journal version) is "$g = 2$ and $u \in \{15, 75, 95, 115\}$". The two designs here are of types $2^{95}$ and $2^{115}$. A design of type $2^{75}$ is in the Zenodo record named under Credit. Type $2^{15}$ is not addressed here.
+Among the possible exceptions of Forbes's Theorem 1.2 (pages 2 and 3 of the journal version) is "$g = 2$ and $u \in \{15, 75, 95, 115\}$". The two designs here are of types $2^{95}$ and $2^{115}$. A design of type $2^{75}$ is in the Zenodo record named under Credit. For the nonexistence proof for type $2^{15}$, see [type-2-15/](type-2-15/).
 
 ### The constructions
 
@@ -139,7 +145,7 @@ Each folder's `SHA256SUMS.txt` lists the SHA-256 of the blocks, the proof and th
 
 ### Limitations
 
-- The claim is the existence of these two designs. Nothing is claimed about type $2^{15}$, about any other type, or about resolvability of the designs. Forbes's paper was not re-verified here.
+- The claim is the existence of these two designs. These two constructions make no claim about other types or about resolvability. Forbes's paper was not re-verified here.
 - No claim of priority. On 19 December 2026 we read Forbes's theorem again in the journal and on arXiv, and searched arXiv (by date, and Forbes's papers), his [supplement of direct constructions](https://arxiv.org/abs/2211.14124), works citing his paper (OpenAlex), the web and GitHub for these two types and for the matching packings of pairs by blocks of five on 190 and 230 points. We found no earlier construction. MathSciNet, zbMATH and Google Scholar were not searched this time, and several older papers on packings with block size five were seen only as citations. If you know of an earlier construction, please open an issue.
 - The Lean files contain the recipes themselves and do not read `blocks<n>.txt`. We compared the list of blocks that Lean builds with each text file, row by row, and they agree, but that comparison is outside the Lean proofs. The Python programs are what tie the text files to the recipes.
 - Both Lean theorems in each file are proved by `native_decide` and so trust Lean's compiled evaluator. They are computations on the list of blocks, not statements about a library definition of a group divisible design, and the meaning of `finiteCertificate` is argued in prose.
@@ -281,6 +287,7 @@ In PowerShell, set `$env:LEAN_PATH = (Get-Location).Path` instead. `groups-of-te
 
 Christopher Nelson, Multitude Observatory - Multipass AI LLC, [ORCID 0009-0008-1359-2574](https://orcid.org/0009-0008-1359-2574), support@multipassai.com, is the responsible project maintainer. The research and code were produced autonomously by Multitude, an AI research system.
 
+- **Type $2^{15}$.** GPT developed the nonexistence argument, the Lean reduction and the first search. Gemini independently checked the result with a second implementation of the search.
 - **Type $3^{65}$.** GPT found the design by computer search and wrote the proof, `generate.py`, `check.py`, `test.py` and `Design.lean`. Claude then checked the result independently, wrote `verify_independent.py` and `IndependentCheck.lean`, and prepared the package.
 - **Types $2^{95}$ and $2^{115}$.** GPT found both designs by computer search and wrote the proofs, `generate<n>.py`, `verify<n>.py`, `test<n>.py` and `Design<n>.lean`. Claude then checked both results independently, wrote `check_gdd.py`, `rebuild_check.py` and `proofcheck.py`, and prepared the package.
 - **Eleven groups ($14^{11}, 18^{11}, 22^{11}, 26^{11}, 38^{11}, 58^{11}$).** GPT constructed the five new designs ($14^{11}, 18^{11}, 26^{11}, 38^{11}, 58^{11}$) and an alternate $22^{11}$, confirmed Ling's 1996 construction for $22^{11}$, and wrote the proofs, generators, `verify_all.py`, and `Complete.lean`. Gemini independently verified all six designs from scratch in Python (`gemini_verify.py`, `gemini_verify_26_38.py`) and in pure-kernel Lean 4 (`GeminiVerify.lean`, `GeminiVerify26_38.lean`), re-checked prior art, and prepared the package.
