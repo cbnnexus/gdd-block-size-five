@@ -8,6 +8,7 @@ This repository holds group divisible designs with block size 5 and index 1 (5-G
 | $2^{95}$ | 190 | 95 of size 2 | 1,786 | [type-2-95/](type-2-95/) |
 | $2^{115}$ | 230 | 115 of size 2 | 2,622 | [type-2-115/](type-2-115/) |
 | $14^{11}, 18^{11}, 22^{11}, 26^{11}, 38^{11}, 58^{11}$ ($22^{11}$ known from Ling 1996) | 154–638 | 11 of size $g$ | 35,684 total | [eleven-groups/](eleven-groups/) |
+| $10^{7}, 10^{27}, 10^{39}, 10^{47}$ and $50^{27}$ | 70–1,350 | 7, 27, 39 or 47 of size 10; 27 of size 50 | 109,690 total | [groups-of-ten/](groups-of-ten/) |
 
 ## A 5-GDD of type 3^65
 
@@ -212,6 +213,70 @@ In PowerShell, set `$env:LEAN_PATH = (Get-Location).Path` before running `Comple
 - The Lean 4 files prove existence from embedded seed constants rather than reading the `.txt` files from disk, and prove the finite cases individually rather than the conditional spectrum corollary. The Python verifiers cross-check the embedded constants against the disk seed and block files outside Lean's kernel.
 - There has been no human peer review.
 
+## Groups of ten: types 10^7, 10^27, 10^39 and 10^47, and type 50^27
+
+Split $10u$ people into $u$ teams of ten. For $u = 7$, $27$, $39$ and $47$ they can be seated in groups of five so that any two people from different teams sit together exactly once, and teammates never sit together. That takes 210, 3,510, 7,410 and 10,810 groups of five. The same can be done for 27 teams of fifty, with 87,750 groups of five.
+
+In design-theory terms: **there exist index-one 5-GDDs of types $10^{7}$, $10^{27}$, $10^{39}$, $10^{47}$ and $50^{27}$.**
+
+The folder [groups-of-ten/](groups-of-ten/) holds all five designs (109,690 blocks in total), their recipes, written proofs, the programs that check them and Lean 4.9.0 proofs.
+
+### Why these cases
+
+Theorem 1.2 of Forbes (2023), pp. 2–3, lists "$g = 10$ and $u \in \{5, 7, 27, 39, 47\}$" and "$g = 50$ and $u = 27$" among its possible exceptions. The five designs here are of exactly those types, apart from $10^5$, which is not addressed here. Assuming Forbes's Theorem 1.2, type $10^5$ is then the only undecided type with groups of size ten, and no type with groups of size fifty is left undecided.
+
+### The constructions
+
+Labels are $0$ to $gu - 1$, and the groups are always the residue classes modulo $u$.
+
+- **Type $10^{27}$ ([PROOF.md](groups-of-ten/PROOF.md)).** Two layers of $\mathbb{Z}_{135}$. Fifteen starter rows ([start27.txt](groups-of-ten/start27.txt)), together with the images of rows 5 to 15 under the layer exchange $(l, x) \mapsto (1 - l, 109x)$, are translated by all 135 shifts: $26 \times 135 = 3{,}510$ blocks. The proof is a difference count that can be followed by hand from the fifteen rows.
+- **Type $50^{27}$ ([PROOF.md](groups-of-ten/PROOF.md)).** Forbes's Lemma 2.1 with factor five, written out: every point becomes five copies and every block of the design above is replaced by 25 blocks, one for each line $j = a + bi$ over the field of five elements. That gives $25 \times 3{,}510 = 87{,}750$ blocks. This type follows at once from $10^{27}$ by that published lemma.
+- **Type $10^{7}$ ([CONSTRUCTION.md](groups-of-ten/CONSTRUCTION.md)).** Sixty points are the elements of $A_4 \times C_5$, and six groups are the left cosets of a subgroup of order ten. The 60 translates of one set of five, and the 150 distinct translates of three sets of four, cover each pair from different cosets once. A table arranges the 150 fours into ten partitions of the sixty points, and each partition receives one point of the seventh group: $60 + 150 = 210$ blocks.
+- **Types $10^{39}$ and $10^{47}$ ([CONSTRUCTION.md](groups-of-ten/CONSTRUCTION.md)).** Take $m = 5$ or $6$ clusters of six groups and $s = 9$ or $11$ special groups. Each cluster, with the first special group, carries the seven-group design above. The special groups carry a 5-GDD of type $10^9$ (eight starter rows, given in the file; that type is not on Forbes's list) or the 5-GDD of type $10^{11}$ of Chi Hung Alan Ling, [Pairwise Balanced Designs and Related Codes](https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/1f511ee8-219d-4dac-b725-dbbf66d7e57c/content#page=86), University of Waterloo PhD thesis (1996), Lemma 18. Between clusters, fours covering each pair from different clusters once are arranged into $10(s - 1)$ partitions of the $60m$ ordinary points, built over the fields of four and five elements, and each partition receives one of the remaining special points. In all $5 \times 210 + 360 + 80 \times 75 = 7{,}410$ and $6 \times 210 + 550 + 100 \times 90 = 10{,}810$ blocks.
+
+### What is checked
+
+- [verify_independent.py](groups-of-ten/verify_independent.py) was written separately from the definition and from the prose of the two proof files, and imports none of the other programs. For each of the five block files it counts every pair of points in a full table (910,575 pairs for $50^{27}$). It does not assume the groups: the pairs that never occur must form exactly $u$ disjoint sets of $g$ points, which are then compared with the residue classes modulo $u$. It rebuilds all five designs with its own reading of the written recipes and finds exactly the same sets of blocks as the text files. It also recomputes the difference tally for 27 groups, checks that every block of type $10^{27}$ has exactly 25 lifts in type $50^{27}$ and that they form a transversal design, checks the two special fills alone, and confirms that the 39- and 47-group files consist of the seven-group design on each cluster, the fill, and partitions into fours that cover each pair from different clusters once. It rejects seven damaged copies of each file, among them a swap of two people between blocks that keeps every person's total.
+- [test_all.py](groups-of-ten/test_all.py), with [check.py](groups-of-ten/check.py), [seven.py](groups-of-ten/seven.py), [generate.py](groups-of-ten/generate.py), [combine.py](groups-of-ten/combine.py) and [verify27.py](groups-of-ten/verify27.py), checks the ingredients of each construction, regenerates the five files byte for byte, counts every pair directly and rejects five damaged copies of each file.
+- **Lean 4.9.0 proofs checked by the kernel (no `native_decide`, no `sorry`, no Mathlib).** [Design27.lean](groups-of-ten/Design27.lean) proves `exists_5gdd` for type $10^{27}$, [Inflation.lean](groups-of-ten/Inflation.lean) proves `exists_50` for type $50^{27}$ from it, and [Seven.lean](groups-of-ten/Seven.lean) proves `exists_seven` for type $10^7$. Each states the definition directly and depends only on the axioms `[propext, Quot.sound, Classical.choice]`.
+- [Expansion.lean](groups-of-ten/Expansion.lean) checks types $10^{39}$ and $10^{47}$, and a second generation of $50^{27}$, by `native_decide`. [Compare.lean](groups-of-ten/Compare.lean) compares the blocks that Lean builds with the five text files.
+
+### Reproduction
+
+In `groups-of-ten/`, with Python 3.9 or later (standard library only; run here with Python 3.13):
+
+```text
+python -B verify_independent.py
+python -B test_all.py
+```
+
+With [Lean 4.9.0](https://github.com/leanprover/lean4/releases/tag/v4.9.0):
+
+```text
+lean -s 32768 -M 1600 -o Design27.olean Design27.lean
+LEAN_PATH=. lean -s 32768 -M 1600 -o Inflation.olean Inflation.lean
+LEAN_PATH=. lean -s 65536 -M 2000 -o Seven.olean Seven.lean
+LEAN_PATH=. lean -s 65536 -M 1600 -o Expansion.olean Expansion.lean
+LEAN_PATH=. lean -s 32768 -M 1600 --run Compare.lean
+```
+
+In PowerShell, set `$env:LEAN_PATH = (Get-Location).Path` instead. `groups-of-ten/SHA256SUMS.txt` lists the SHA-256 of every other file in the folder. The block files have SHA-256 digests:
+
+- `blocks10-7.txt`: `0836998a6fdf6de8ddf28a34d2541a6b95959d1d93f7721d7be7ec34166fe029`
+- `blocks10-27.txt`: `a89711c3a2c9aa5bd55b94fa2aa389f369d928f6426e7c8d23dfa9bac809af90`
+- `blocks10-39.txt`: `b43aac87e020a466dfbfc80be767fd8b8686c89be4ec77ddcac121afb6425c92`
+- `blocks10-47.txt`: `3dfa484239b328c543f6a2388cebc74f73be0187c1e8c8fa4f90206b4ebc333e`
+- `blocks50-27.txt`: `8c7d6c27b2223eca136e9e7bfcf4ee44cfab767999fe2c089614e1efacdc5c2d`
+
+### Limitations
+
+- The claims are the existence of these five designs. Nothing is claimed about type $10^5$, about any other type, or about resolvability or classification of the designs. The remark that $10^5$ is the only undecided type with groups of size ten depends on Forbes (2023), Theorem 1.2, which was not re-verified here.
+- Type $50^{27}$ is a direct consequence of type $10^{27}$ by Forbes's Lemma 2.1 and is not a separate discovery. Types $10^{39}$ and $10^{47}$ are built from the $10^7$ design here, and $10^{47}$ also from Ling's $10^{11}$. Each block file is nevertheless checked pair by pair on its own.
+- No claim of priority. On 19 December 2026 we re-read Forbes's theorem in the journal and on arXiv, and searched arXiv (by date, for 5-GDDs, and Forbes's papers), his [supplement of direct constructions](https://arxiv.org/abs/2211.14124), Ling (1996), Du and Huang (2024, `doi:10.12677/pm.2024.141034`), works citing Forbes's papers (OpenAlex), Crossref, Zenodo, the web and GitHub. We found no earlier construction of any of the five types. MathSciNet, zbMATH, older paywalled proceedings, and non-English or unpublished theses were not exhaustively searched, so an earlier construction could exist. If you know of one, please open an issue.
+- The Lean files prove existence from embedded data and do not read the text files. `Compare.lean` and the Python programs tie the embedded data to the files, outside Lean's kernel. `Seven.lean` checks the 210 blocks themselves, not their derivation from the group; the Python programs check that derivation. The Lean checks of $10^{39}$ and $10^{47}$ use `native_decide` and so trust Lean's compiled evaluator.
+- The written proofs are short and dense. Every table and statement that the constructions rely on was recomputed by program, and the direct pair counts are what the claims rest on.
+- There has been no human peer review.
+
 ## Credit
 
 Christopher Nelson, Multitude Observatory - Multipass AI LLC, [ORCID 0009-0008-1359-2574](https://orcid.org/0009-0008-1359-2574), support@multipassai.com, is the responsible project maintainer. The research and code were produced autonomously by Multitude, an AI research system.
@@ -219,6 +284,7 @@ Christopher Nelson, Multitude Observatory - Multipass AI LLC, [ORCID 0009-0008-1
 - **Type $3^{65}$.** GPT found the design by computer search and wrote the proof, `generate.py`, `check.py`, `test.py` and `Design.lean`. Claude then checked the result independently, wrote `verify_independent.py` and `IndependentCheck.lean`, and prepared the package.
 - **Types $2^{95}$ and $2^{115}$.** GPT found both designs by computer search and wrote the proofs, `generate<n>.py`, `verify<n>.py`, `test<n>.py` and `Design<n>.lean`. Claude then checked both results independently, wrote `check_gdd.py`, `rebuild_check.py` and `proofcheck.py`, and prepared the package.
 - **Eleven groups ($14^{11}, 18^{11}, 22^{11}, 26^{11}, 38^{11}, 58^{11}$).** GPT constructed the five new designs ($14^{11}, 18^{11}, 26^{11}, 38^{11}, 58^{11}$) and an alternate $22^{11}$, confirmed Ling's 1996 construction for $22^{11}$, and wrote the proofs, generators, `verify_all.py`, and `Complete.lean`. Gemini independently verified all six designs from scratch in Python (`gemini_verify.py`, `gemini_verify_26_38.py`) and in pure-kernel Lean 4 (`GeminiVerify.lean`, `GeminiVerify26_38.lean`), re-checked prior art, and prepared the package.
+- **Groups of ten ($10^{7}, 10^{27}, 10^{39}, 10^{47}$) and $50^{27}$.** GPT found the designs by computer search and wrote the proofs, the generators, `check.py`, `verify27.py`, `test_all.py` and the Lean files. Claude then checked all five designs independently, wrote `verify_independent.py`, re-checked prior art and prepared the package.
 
 Designs of types $2^{75}$, $6^{35}$ and $6^{95}$ from the same project are on Zenodo: [10.5281/zenodo.25340525](https://doi.org/10.5281/zenodo.25340525) and [10.5281/zenodo.25366174](https://doi.org/10.5281/zenodo.25366174).
 
