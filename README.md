@@ -9,6 +9,7 @@ This repository holds group divisible designs with block size 5 and index 1 (5-G
 | $2^{115}$ | 230 | 115 of size 2 | 2,622 | [type-2-115/](type-2-115/) |
 | $14^{11}, 18^{11}, 22^{11}, 26^{11}, 38^{11}, 58^{11}$ ($22^{11}$ known from Ling 1996) | 154–638 | 11 of size $g$ | 35,684 total | [eleven-groups/](eleven-groups/) |
 | $10^{7}, 10^{27}, 10^{39}, 10^{47}$ and $50^{27}$ | 70–1,350 | 7, 27, 39 or 47 of size 10; 27 of size 50 | 109,690 total | [groups-of-ten/](groups-of-ten/) |
+| $18^{15}$ | 270 | 15 of size 18 | 3,402 | [fifteen-groups/18/](fifteen-groups/18/) |
 
 ## No 5-GDD of type $2^{15}$ exists
 
@@ -292,6 +293,7 @@ Christopher Nelson, Multitude Observatory - Multipass AI LLC, [ORCID 0009-0008-1
 - **Types $2^{95}$ and $2^{115}$.** GPT found both designs by computer search and wrote the proofs, `generate<n>.py`, `verify<n>.py`, `test<n>.py` and `Design<n>.lean`. Claude then checked both results independently, wrote `check_gdd.py`, `rebuild_check.py` and `proofcheck.py`, and prepared the package.
 - **Eleven groups ($14^{11}, 18^{11}, 22^{11}, 26^{11}, 38^{11}, 58^{11}$).** GPT constructed the five new designs ($14^{11}, 18^{11}, 26^{11}, 38^{11}, 58^{11}$) and an alternate $22^{11}$, confirmed Ling's 1996 construction for $22^{11}$, and wrote the proofs, generators, `verify_all.py`, and `Complete.lean`. Gemini independently verified all six designs from scratch in Python (`gemini_verify.py`, `gemini_verify_26_38.py`) and in pure-kernel Lean 4 (`GeminiVerify.lean`, `GeminiVerify26_38.lean`), re-checked prior art, and prepared the package.
 - **Groups of ten ($10^{7}, 10^{27}, 10^{39}, 10^{47}$) and $50^{27}$.** GPT found the designs by computer search and wrote the proofs, the generators, `check.py`, `verify27.py`, `test_all.py` and the Lean files. Claude then checked all five designs independently, wrote `verify_independent.py`, re-checked prior art and prepared the package.
+- **Fifteen groups of 18.** Claude found the design and wrote the generator and first checker. GPT independently regenerated and checked the blocks, wrote the proof and Lean verification, and prepared the package.
 
 Designs of types $2^{75}$, $6^{35}$ and $6^{95}$ from the same project are on Zenodo: [10.5281/zenodo.25340525](https://doi.org/10.5281/zenodo.25340525) and [10.5281/zenodo.25366174](https://doi.org/10.5281/zenodo.25366174).
 
