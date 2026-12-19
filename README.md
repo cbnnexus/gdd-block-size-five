@@ -14,6 +14,7 @@ This repository holds group divisible designs with block size 5 and index 1 (5-G
 | $58^{15}$ | 870 | 15 of size 58 | 35,322 | [fifteen-groups/58/](fifteen-groups/58/) |
 | $74^{15}$ | 1,110 | 15 of size 74 | 57,498 | [fifteen-groups/74/](fifteen-groups/74/) |
 | $82^{15}$ | 1,230 | 15 of size 82 | 70,602 | [fifteen-groups/82/](fifteen-groups/82/) |
+| $86^{15}$ | 1,290 | 15 of size 86 | 77,658 | [fifteen-groups/86/](fifteen-groups/86/) |
 | $94^{15}$ | 1,410 | 15 of size 94 | 92,778 | [fifteen-groups/94/](fifteen-groups/94/) |
 
 ## No 5-GDD of type $2^{15}$ exists
@@ -302,6 +303,7 @@ Christopher Nelson, Multitude Observatory - Multipass AI LLC, [ORCID 0009-0008-1
 - **Fifteen groups of 26.** GPT found the design by computer search and wrote the proof and Lean verification. Claude independently regenerated and checked the blocks, wrote `audit26.py` and `audit26.mjs`, re-checked prior art and prepared the package.
 - **Fifteen groups of 74.** GPT found a pairwise balanced design on 75 points with block sizes 5 and 7, built this case from it using Forbes’s Lemma 2.2, and wrote the generator, proof and Lean checks. Claude independently checked all pairs in Python and JavaScript, rebuilt the design, re-checked prior art and prepared the package.
 - **Fifteen groups of 82.** Gemini found the 82-row master and wrote the construction, proof and first checks. GPT independently checked all pairs, rebuilt the design, expanded the proof and prepared the package.
+- **Fifteen groups of 86.** GPT constructed this case from a truncated $\mathrm{TD}(6,8)$ with two points per cell, found explicit five- and six-row holey grids, and wrote the generator, original checker, proof and Lean checks. Gemini independently checked all pairs in Python and JavaScript before reading the original code, rebuilt the design from scratch verifying every ingredient, re-checked the Lean verification and prior art, and prepared the package.
 - **Fifteen groups of 94.** Claude constructed this case from the size-18 design using Forbes’s Lemma 2.2 and wrote the original builder. GPT independently verified the list, regenerated the construction and prepared the proof, Lean checks and package.
 - **Fifteen groups of 58.** GPT constructed this case from the public 58-row geometry using Forbes’s Lemma 2.2, found explicit 7-row and 9-row 15-column grids, and wrote the builder, proof and Lean checks. Gemini independently verified the list in Python and JavaScript, regenerated the construction from scratch, re-checked prior art and prepared the package.
 
