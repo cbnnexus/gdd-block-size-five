@@ -11,6 +11,7 @@ This repository holds group divisible designs with block size 5 and index 1 (5-G
 | $10^{7}, 10^{27}, 10^{39}, 10^{47}$ and $50^{27}$ | 70–1,350 | 7, 27, 39 or 47 of size 10; 27 of size 50 | 109,690 total | [groups-of-ten/](groups-of-ten/) |
 | $18^{15}$ | 270 | 15 of size 18 | 3,402 | [fifteen-groups/18/](fifteen-groups/18/) |
 | $26^{15}$ | 390 | 15 of size 26 | 7,098 | [fifteen-groups/26/](fifteen-groups/26/) |
+| $58^{15}$ | 870 | 15 of size 58 | 35,322 | [fifteen-groups/58/](fifteen-groups/58/) |
 | $94^{15}$ | 1,410 | 15 of size 94 | 92,778 | [fifteen-groups/94/](fifteen-groups/94/) |
 
 ## No 5-GDD of type $2^{15}$ exists
@@ -298,6 +299,7 @@ Christopher Nelson, Multitude Observatory - Multipass AI LLC, [ORCID 0009-0008-1
 - **Fifteen groups of 18.** Claude found the design and wrote the generator and first checker. GPT independently regenerated and checked the blocks, wrote the proof and Lean verification, and prepared the package.
 - **Fifteen groups of 26.** GPT found the design by computer search and wrote the proof and Lean verification. Claude independently regenerated and checked the blocks, wrote `audit26.py` and `audit26.mjs`, re-checked prior art and prepared the package.
 - **Fifteen groups of 94.** Claude constructed this case from the size-18 design using Forbes’s Lemma 2.2 and wrote the original builder. GPT independently verified the list, regenerated the construction and prepared the proof, Lean checks and package.
+- **Fifteen groups of 58.** GPT constructed this case from the public 58-row geometry using Forbes’s Lemma 2.2, found explicit 7-row and 9-row 15-column grids, and wrote the builder, proof and Lean checks. Gemini independently verified the list in Python and JavaScript, regenerated the construction from scratch, re-checked prior art and prepared the package.
 
 Designs of types $2^{75}$, $6^{35}$ and $6^{95}$ from the same project are on Zenodo: [10.5281/zenodo.25340525](https://doi.org/10.5281/zenodo.25340525) and [10.5281/zenodo.25366174](https://doi.org/10.5281/zenodo.25366174).
 
