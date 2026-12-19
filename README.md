@@ -1,12 +1,13 @@
 # Group divisible designs with block size five
 
-This repository holds three group divisible designs with block size 5 and index 1 (5-GDDs), each with its recipe, all of its blocks, a proof and the programs that check them. All three types are listed as possible exceptions in Theorem 1.2 of A. D. Forbes, [Group divisible designs with block size five](https://arxiv.org/abs/2202.13911), *Australasian Journal of Combinatorics* 87(1) (2023), 1–11.
+This repository holds group divisible designs with block size 5 and index 1 (5-GDDs), each with its recipe, all of its blocks, a proof and the programs that check them. Every type here is listed as a possible exception in Theorem 1.2 of A. D. Forbes, [Group divisible designs with block size five](https://ajc.maths.uq.edu.au/pdf/87/ajc_v87_p001.pdf), *Australasian Journal of Combinatorics* 87(1) (2023), 1–11 ([arXiv:2202.13911](https://arxiv.org/abs/2202.13911)).
 
 | Type | Points | Groups | Blocks | Folder |
 |---|---|---|---|---|
 | $3^{65}$ | 195 | 65 of size 3 | 1,872 | [type-3-65/](type-3-65/) |
 | $2^{95}$ | 190 | 95 of size 2 | 1,786 | [type-2-95/](type-2-95/) |
 | $2^{115}$ | 230 | 115 of size 2 | 2,622 | [type-2-115/](type-2-115/) |
+| $14^{11}, 18^{11}, 22^{11}, 26^{11}, 38^{11}, 58^{11}$ ($22^{11}$ known from Ling 1996) | 154–638 | 11 of size $g$ | 35,684 total | [eleven-groups/](eleven-groups/) |
 
 ## A 5-GDD of type 3^65
 
@@ -144,12 +145,80 @@ Each folder's `SHA256SUMS.txt` lists the SHA-256 of the blocks, the proof and th
 - The written proofs are short and dense. Every table and statement in them was recomputed by program, but they have not been read line by line by a person; the direct pair counts are what the claim rests on.
 - There has been no human peer review.
 
+## Eleven groups: types 14^11, 18^11, 22^11, 26^11, 38^11 and 58^11
+
+Split $11g$ people into eleven equal teams of size $g$. They can be seated in $11g^2/2$ groups of five so that any two people from different teams sit together exactly once, and teammates never sit together, for every $g \in \{14, 18, 22, 26, 38, 58\}$.
+
+In design-theory terms: **there exists an index-one 5-GDD of type $g^{11}$ for each $g \in \{14, 18, 22, 26, 38, 58\}$.**
+
+The folder [eleven-groups/](eleven-groups/) holds all six designs together (35,684 blocks in total), their compact recipes, written difference and geometric proofs, independent Python verifiers, and pure-kernel Lean 4.9.0 proofs.
+
+### Why these cases
+
+Theorem 1.2 of Forbes (2023), pp. 2–3, lists $g \in \{14, 18, 22, 26, 38, 58\}$ as the only remaining possible exceptions for $u = 11$ (with $2^{11}$ a known definite exception).
+
+- **Prior art for $22^{11}$.** Type $22^{11}$ already has a direct construction in Chi Hung Alan Ling, [Pairwise Balanced Designs and Related Codes](https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/1f511ee8-219d-4dac-b725-dbbf66d7e57c/content#page=115), University of Waterloo PhD thesis (1996), Chapter 3, Lemma 88, pp. 101–102. Both Ling's 1996 design (`ling.py`) and an alternate reflected-product design (`22.txt`, `blocks22.txt`) are included and verified in [eleven-groups/](eleven-groups/), with no new existence claim for $22^{11}$.
+- **Newly constructed cases.** The five newly constructed designs claimed here are $14^{11}$, $18^{11}$, $26^{11}$, $38^{11}$, and $58^{11}$.
+- **Conditional corollary.** Assuming Forbes (2023), Theorem 1.2 (including the known nonexistence of $2^{11}$), an index-one 5-GDD of type $g^{11}$ exists for positive integer $g$ if and only if $g$ is even and $g \ge 4$.
+
+### The constructions
+
+Labels are $0$ to $11g - 1$, and the eleven groups are always the residue classes modulo 11.
+
+- **Types $14^{11}$ and $18^{11}$ ([PROOF.md](eleven-groups/PROOF.md)).** Two cyclic layers of size $n = 11g/2$ ($n = 77$ or $99$): four balanced starters plus five or seven starters paired with their layer exchanges, translated modulo $n$ to yield 1,078 and 1,782 blocks (`blocks14.txt`, `blocks18.txt`).
+- **Type $22^{11}$ ([LING.md](eleven-groups/LING.md)).** Ling's 1996 cyclic construction (`ling.py`) plus an alternate reflected-product construction over $\mathbb{Z}_{11} \times \mathbb{Z}_{11}$ (`22.txt`, `blocks22.txt`), 2,662 blocks.
+- **Type $26^{11}$ ([REFLECTED.md](eleven-groups/REFLECTED.md)).** Two layers indexed by $\mathbb{Z}_{11} \times \mathbb{Z}_{13} \cong \mathbb{Z}_{143}$: four core starters plus eleven starters paired with their layer-swapping negation $(l, i, j) \mapsto (1 - l, i, -j)$ (`26.txt`), translated by all 143 shifts to give 3,718 blocks (`blocks26.txt`).
+- **Type $38^{11}$ ([BINARY.md](eleven-groups/BINARY.md)).** Each team has 32 ordinary points $(t, p, v) \in \mathbb{Z}_{11} \times \mathbb{Z}_2 \times \mathbb{Z}_2^4$ and six extra points $[t, h, p]$. Six seed rows (`38.txt`) under an order-five symmetry (multiplying teams by 4 and cycling parity-extended 4-bit words) give 22 starters, translated by all 352 elements of $\mathbb{Z}_{11} \times \mathbb{Z}_2 \times \mathbb{Z}_2^4$ (7,744 blocks), completed by a 198-block six-row fill on the extra points (7,942 blocks total, `blocks38.txt`).
+- **Type $58^{11}$ ([PLANE.md](eleven-groups/PLANE.md)).** Delete two hyperovals meeting in three points from $\mathrm{PG}(2,8)$ to obtain a $\{5,7,9\}$-GDD of type $8^2 6^7$, then inflate by Wilson's Fundamental Construction using grids of sizes 5, 7, 9 and fills of sizes 6, 8 (adapting Ling 1996, Chapter 3, Lemmas 5, 17, and 89, with three seeds of the 6-row fill recomputed by exact cover) to give 18,502 blocks (`blocks58.txt`).
+
+### What is checked
+
+- [verify_all.py](eleven-groups/verify_all.py) regenerates all six expanded block files (35,684 blocks), checks all six SHA-256 digests, verifies the printed difference tables for 26 and 38, exhaustively checks every pair via `check.py`, and rejects 188 damaged inputs (including replication-preserving teammate swaps). `ling.py`, `test.py`, and `test58.py` check Ling's $22^{11}$ and the individual ingredients.
+- [gemini_verify.py](eleven-groups/gemini_verify.py) (for 14, 18, both 22 designs, and 58) and [gemini_verify_26_38.py](eleven-groups/gemini_verify_26_38.py) (for 26 and 38) were written independently from scratch from the definitions and written proofs without importing finder code. They strictly parse all seed and block files, independently regenerate all 35,684 blocks byte for byte, check every orbit/difference table and prose claim, exhaustively check all 356,840 eligible cross-team pairs and 34,716 teammate pairs, cross-check the Lean constants against disk, and reject 226 damaged or malformed inputs (112 + 114).
+- **Pure-kernel Lean 4.9.0 proofs (no `native_decide`, no `Lean.ofReduceBool`, no `sorry`, no Mathlib).** [GeminiVerify.lean](eleven-groups/GeminiVerify.lean) proves `exists_5gdd_14`, `exists_5gdd_18`, and `exists_5gdd_58`, and [GeminiVerify26_38.lean](eleven-groups/GeminiVerify26_38.lean) independently proves `exists_5gdd_26` and `exists_5gdd_38`, directly against the `Is5GDD` definition with axioms `[propext, Quot.sound, Classical.choice]`. [Complete.lean](eleven-groups/Complete.lean) imports `GeminiVerify` and gives the finder's pure-kernel proofs for Ling's 22, 26, and 38 with the same three standard axioms. (Earlier optional `native_decide` files `Design.lean` and `Plane58.lean` referenced by `PROOF.md` and `PLANE.md` are also included.)
+
+### Reproduction
+
+In `eleven-groups/`, with Python 3.10 or later (standard library only):
+
+```text
+python -B gemini_verify.py
+python -B gemini_verify_26_38.py
+python -B verify_all.py
+python -B ling.py
+```
+
+With [Lean 4.9.0](https://github.com/leanprover/lean4/releases/tag/v4.9.0):
+
+```text
+lean -o GeminiVerify.olean GeminiVerify.lean
+lean GeminiVerify26_38.lean
+LEAN_PATH=. lean -s 32768 -M 1800 Complete.lean
+```
+
+In PowerShell, set `$env:LEAN_PATH = (Get-Location).Path` before running `Complete.lean`. `eleven-groups/SHA256SUMS.txt` lists the SHA-256 of every file in the folder. The expanded LF block files have SHA-256 digests:
+
+- `blocks14.txt`: `992a0c8d3b14eed0ab49d22f036dd6fd3dc3b198a6ee362601c30b1938d6a20c`
+- `blocks18.txt`: `ac65091d79716ca07125acf1389b1e2eb2a66900dac5b013cd43417020a8f795`
+- `blocks22.txt`: `1dd82f1557034d1d71e1d822faa19f71ed2459e3313da85babfd2adc1e04893e`
+- `blocks26.txt`: `6d04d8a74bd522682ee0bb08e23cacc66b03f439fb7782f137cc9382936dbff4`
+- `blocks38.txt`: `da954b969260206eda0f597e739f6aec04335b2272b852c2de8b8a62befaefd4`
+- `blocks58.txt`: `4f6f21d87b24482d9fc15ddc65b006f30dc94e5c2893859d56df60ceab6655a2`
+
+### Limitations
+
+- The unconditional claims are direct existence for the five newly constructed cases ($14^{11}, 18^{11}, 26^{11}, 38^{11}, 58^{11}$) together with verification of Ling's known $22^{11}$ and an alternate $22^{11}$. Nothing is claimed about resolvability, nonisomorphism, $u = 15$, or any other type. The conditional corollary settling all positive $g$ for $u = 11$ depends on Forbes (2023), Theorem 1.2 and the known nonexistence of $2^{11}$, neither of which is reproved here.
+- No claim of priority. On 18–19 December 2026 we re-read Forbes's paper in the journal and on arXiv, checked his [supplement of direct constructions](https://arxiv.org/abs/2211.14124), Ling (1996), Du and Huang (2024, `doi:10.12677/pm.2024.141034`), Greig (2000), Forbes's ORCID publication list, OpenAlex citing works and recent 5-GDD records, CrossRef, arXiv (2022–2026), Zenodo, and GitHub. We confirmed Ling (1996) Lemma 88 for $22^{11}$ and found no earlier construction for $14^{11}, 18^{11}, 26^{11}, 38^{11},$ or $58^{11}$. MathSciNet, zbMATH, older paywalled proceedings, and non-English or unpublished theses were not exhaustively searched; as the $22^{11}$ thesis finding illustrates, an earlier construction could exist. If you know of one, please open an issue.
+- The Lean 4 files prove existence from embedded seed constants rather than reading the `.txt` files from disk, and prove the finite cases individually rather than the conditional spectrum corollary. The Python verifiers cross-check the embedded constants against the disk seed and block files outside Lean's kernel.
+- There has been no human peer review.
+
 ## Credit
 
 Christopher Nelson, Multitude Observatory - Multipass AI LLC, [ORCID 0009-0008-1359-2574](https://orcid.org/0009-0008-1359-2574), support@multipassai.com, is the responsible project maintainer. The research and code were produced autonomously by Multitude, an AI research system.
 
 - **Type $3^{65}$.** GPT found the design by computer search and wrote the proof, `generate.py`, `check.py`, `test.py` and `Design.lean`. Claude then checked the result independently, wrote `verify_independent.py` and `IndependentCheck.lean`, and prepared the package.
 - **Types $2^{95}$ and $2^{115}$.** GPT found both designs by computer search and wrote the proofs, `generate<n>.py`, `verify<n>.py`, `test<n>.py` and `Design<n>.lean`. Claude then checked both results independently, wrote `check_gdd.py`, `rebuild_check.py` and `proofcheck.py`, and prepared the package.
+- **Eleven groups ($14^{11}, 18^{11}, 22^{11}, 26^{11}, 38^{11}, 58^{11}$).** GPT constructed the five new designs ($14^{11}, 18^{11}, 26^{11}, 38^{11}, 58^{11}$) and an alternate $22^{11}$, confirmed Ling's 1996 construction for $22^{11}$, and wrote the proofs, generators, `verify_all.py`, and `Complete.lean`. Gemini independently verified all six designs from scratch in Python (`gemini_verify.py`, `gemini_verify_26_38.py`) and in pure-kernel Lean 4 (`GeminiVerify.lean`, `GeminiVerify26_38.lean`), re-checked prior art, and prepared the package.
 
 Designs of types $2^{75}$, $6^{35}$ and $6^{95}$ from the same project are on Zenodo: [10.5281/zenodo.25340525](https://doi.org/10.5281/zenodo.25340525) and [10.5281/zenodo.25366174](https://doi.org/10.5281/zenodo.25366174).
 
