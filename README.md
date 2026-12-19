@@ -10,7 +10,9 @@ This repository holds group divisible designs with block size 5 and index 1 (5-G
 | $14^{11}, 18^{11}, 22^{11}, 26^{11}, 38^{11}, 58^{11}$ ($22^{11}$ known from Ling 1996) | 154–638 | 11 of size $g$ | 35,684 total | [eleven-groups/](eleven-groups/) |
 | $10^{7}, 10^{27}, 10^{39}, 10^{47}$ and $50^{27}$ | 70–1,350 | 7, 27, 39 or 47 of size 10; 27 of size 50 | 109,690 total | [groups-of-ten/](groups-of-ten/) |
 | $18^{15}$ | 270 | 15 of size 18 | 3,402 | [fifteen-groups/18/](fifteen-groups/18/) |
+| $22^{15}$ | 330 | 15 of size 22 | 5,082 | [fifteen-groups/22/](fifteen-groups/22/) |
 | $26^{15}$ | 390 | 15 of size 26 | 7,098 | [fifteen-groups/26/](fifteen-groups/26/) |
+| $38^{15}$ | 570 | 15 of size 38 | 15,162 | [fifteen-groups/38/](fifteen-groups/38/) |
 | $58^{15}$ | 870 | 15 of size 58 | 35,322 | [fifteen-groups/58/](fifteen-groups/58/) |
 | $74^{15}$ | 1,110 | 15 of size 74 | 57,498 | [fifteen-groups/74/](fifteen-groups/74/) |
 | $82^{15}$ | 1,230 | 15 of size 82 | 70,602 | [fifteen-groups/82/](fifteen-groups/82/) |
@@ -300,7 +302,9 @@ Christopher Nelson, Multitude Observatory - Multipass AI LLC, [ORCID 0009-0008-1
 - **Eleven groups ($14^{11}, 18^{11}, 22^{11}, 26^{11}, 38^{11}, 58^{11}$).** GPT constructed the five new designs ($14^{11}, 18^{11}, 26^{11}, 38^{11}, 58^{11}$) and an alternate $22^{11}$, confirmed Ling's 1996 construction for $22^{11}$, and wrote the proofs, generators, `verify_all.py`, and `Complete.lean`. Gemini independently verified all six designs from scratch in Python (`gemini_verify.py`, `gemini_verify_26_38.py`) and in pure-kernel Lean 4 (`GeminiVerify.lean`, `GeminiVerify26_38.lean`), re-checked prior art, and prepared the package.
 - **Groups of ten ($10^{7}, 10^{27}, 10^{39}, 10^{47}$) and $50^{27}$.** GPT found the designs by computer search and wrote the proofs, the generators, `check.py`, `verify27.py`, `test_all.py` and the Lean files. Claude then checked all five designs independently, wrote `verify_independent.py`, re-checked prior art and prepared the package.
 - **Fifteen groups of 18.** Claude found the design and wrote the generator and first checker. GPT independently regenerated and checked the blocks, wrote the proof and Lean verification, and prepared the package.
+- **Fifteen groups of 22.** Gemini found the construction and wrote the generator, proof draft and first checks. GPT independently checked every pair, rebuilt the list, revised the proof and prepared the package.
 - **Fifteen groups of 26.** GPT found the design by computer search and wrote the proof and Lean verification. Claude independently regenerated and checked the blocks, wrote `audit26.py` and `audit26.mjs`, re-checked prior art and prepared the package.
+- **Fifteen groups of 38.** Gemini found the construction and wrote the generator, proof draft and first checks. GPT independently checked every pair, rebuilt the list, revised the proof and prepared the package.
 - **Fifteen groups of 74.** GPT found a pairwise balanced design on 75 points with block sizes 5 and 7, built this case from it using Forbes’s Lemma 2.2, and wrote the generator, proof and Lean checks. Claude independently checked all pairs in Python and JavaScript, rebuilt the design, re-checked prior art and prepared the package.
 - **Fifteen groups of 82.** Gemini found the 82-row master and wrote the construction, proof and first checks. GPT independently checked all pairs, rebuilt the design, expanded the proof and prepared the package.
 - **Fifteen groups of 86.** GPT constructed this case from a truncated $\mathrm{TD}(6,8)$ with two points per cell, found explicit five- and six-row holey grids, and wrote the generator, original checker, proof and Lean checks. Gemini independently checked all pairs in Python and JavaScript before reading the original code, rebuilt the design from scratch verifying every ingredient, re-checked the Lean verification and prior art, and prepared the package.
