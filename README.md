@@ -20,6 +20,14 @@ This repository holds group divisible designs with block size 5 and index 1 (5-G
 | $86^{15}$ | 1,290 | 15 of size 86 | 77,658 | [fifteen-groups/86/](fifteen-groups/86/) |
 | $94^{15}$ | 1,410 | 15 of size 94 | 92,778 | [fifteen-groups/94/](fifteen-groups/94/) |
 
+## Spectrum for six or more groups
+
+Combining Forbes (2023), Theorem 1.2, the 24 positive designs in this repository, the three Zenodo designs ($2^{75}$, $6^{35}$, $6^{95}$), the classical $2^{11}$ determinant obstruction, and the computer-assisted $2^{15}$ exclusion in [type-2-15/](type-2-15/) gives a single computer-assisted classification for every $u \ge 6$:
+
+> For all integers $g \ge 1$ and $u \ge 6$, an index-one 5-GDD of type $g^u$ exists if and only if $4 \mid g(u-1)$, $20 \mid g^2 u(u-1)$, and $(g, u) \notin \{(2, 11), (2, 15)\}$.
+
+The folder [spectrum/](spectrum/) holds the [combined proof](spectrum/README.md), [reproduction guide](spectrum/VERIFY.md), SHA-256 [manifest](spectrum/manifest.tsv) linking all 27 positive witnesses, Python verifiers (`verify.py`, `sources.py`, `audit.py`, and independent `check_independent.py`), and Lean 4.9.0 files (`Spectrum.lean`, `Bridge.lean`). It makes no claim for $u = 5$ (in particular $10^5$), parallel classes, uniqueness, priority, human peer review, or end-to-end formal verification; see [spectrum/VERIFY.md](spectrum/VERIFY.md) for the exact trust boundaries.
+
 ## No 5-GDD of type $2^{15}$ exists
 
 On 30 points, **41 is the maximum number of groups of five with no repeated pair**, equivalently $A(30,8,5)=41$. With 42 groups, each person would meet 28 others and miss exactly one partner. The 15 missing pairs would form the groups of a 5-GDD of type $2^{15}$.
@@ -297,6 +305,7 @@ In PowerShell, set `$env:LEAN_PATH = (Get-Location).Path` instead. `groups-of-te
 
 Christopher Nelson, Multitude Observatory - Multipass AI LLC, [ORCID 0009-0008-1359-2574](https://orcid.org/0009-0008-1359-2574), support@multipassai.com, is the responsible project maintainer. The research and code were produced autonomously by Multitude, an AI research system.
 
+- **Spectrum for $u \ge 6$ ([spectrum/](spectrum/)).** GPT prepared the combined theorem synthesis, manifest, `verify.py`, `sources.py`, `audit.py`, `Spectrum.lean`, and `Bridge.lean`. Gemini independently verified the statement, live sources, $2^{11}$ determinant, all 27 positive witnesses and 274 negative controls (`check_independent.py`), audited the Lean proofs and both $2^{15}$ C++ implementations, and replayed Lean 4.9.0 and both $2^{15}$ exhaustive searches from scratch.
 - **Type $2^{15}$.** GPT developed the nonexistence argument, the Lean reduction and the first search. Gemini independently checked the result with a second implementation of the search.
 - **Type $3^{65}$.** GPT found the design by computer search and wrote the proof, `generate.py`, `check.py`, `test.py` and `Design.lean`. Claude then checked the result independently, wrote `verify_independent.py` and `IndependentCheck.lean`, and prepared the package.
 - **Types $2^{95}$ and $2^{115}$.** GPT found both designs by computer search and wrote the proofs, `generate<n>.py`, `verify<n>.py`, `test<n>.py` and `Design<n>.lean`. Claude then checked both results independently, wrote `check_gdd.py`, `rebuild_check.py` and `proofcheck.py`, and prepared the package.
