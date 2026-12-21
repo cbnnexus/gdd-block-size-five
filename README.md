@@ -1,6 +1,14 @@
 # Group divisible designs with block size five
 
-This repository holds group divisible designs with block size 5 and index 1 (5-GDDs), each with its recipe, all of its blocks, a proof and the programs that check them. Every type here is listed as a possible exception in Theorem 1.2 of A. D. Forbes, [Group divisible designs with block size five](https://ajc.maths.uq.edu.au/pdf/87/ajc_v87_p001.pdf), *Australasian Journal of Combinatorics* 87(1) (2023), 1–11 ([arXiv:2202.13911](https://arxiv.org/abs/2202.13911)).
+This repository holds group divisible designs with block size 5 and index 1 (5-GDDs), each with its recipe, all of its blocks, a proof and the programs that check them. The designs below address possible exceptions in Theorems 1.2 and 3.2 of A. D. Forbes, [Group divisible designs with block size five](https://ajc.maths.uq.edu.au/pdf/87/ajc_v87_p001.pdf), *Australasian Journal of Combinatorics* 87(1) (2023), 1–11 ([arXiv:2202.13911](https://arxiv.org/abs/2202.13911)).
+
+## Mixed group sizes (Forbes, Theorem 3.2)
+
+[Five teams of twelve and one of four](type-12-5-4-1/) can meet in 168 groups of five. Every pair of people from different teams meets exactly once, and teammates never meet. This design of type $12^5 4^1$ supplies the case $(g,m)=(12,4)$ left open in [Theorem 3.2, p. 9](https://ajc.maths.uq.edu.au/pdf/87/ajc_v87_p001.pdf#page=9).
+
+The [construction](type-12-5-4-1/CONSTRUCTION.md) generates [all 168 meetings](type-12-5-4-1/blocks_12_5_4_1.txt) from fourteen rows. The folder includes two Python checks and a Lean 4.9.0 proof.
+
+## Equal group sizes (Forbes, Theorem 1.2)
 
 | Type | Points | Groups | Blocks | Folder |
 |---|---|---|---|---|
@@ -22,7 +30,7 @@ This repository holds group divisible designs with block size 5 and index 1 (5-G
 
 ## Spectrum for six or more groups
 
-Combining Forbes (2023), Theorem 1.2, the 24 positive designs in this repository, the three Zenodo designs ($2^{75}$, $6^{35}$, $6^{95}$), the classical $2^{11}$ determinant obstruction, and the computer-assisted $2^{15}$ exclusion in [type-2-15/](type-2-15/) gives a single computer-assisted classification for every $u \ge 6$:
+Combining Forbes (2023), Theorem 1.2, the 24 positive designs in the table above, the three Zenodo designs ($2^{75}$, $6^{35}$, $6^{95}$), the classical $2^{11}$ determinant obstruction, and the computer-assisted $2^{15}$ exclusion in [type-2-15/](type-2-15/) gives a single computer-assisted classification for every $u \ge 6$:
 
 > For all integers $g \ge 1$ and $u \ge 6$, an index-one 5-GDD of type $g^u$ exists if and only if $4 \mid g(u-1)$, $20 \mid g^2 u(u-1)$, and $(g, u) \notin \{(2, 11), (2, 15)\}$.
 
@@ -305,6 +313,7 @@ In PowerShell, set `$env:LEAN_PATH = (Get-Location).Path` instead. `groups-of-te
 
 Christopher Nelson, Multitude Observatory - Multipass AI LLC, [ORCID 0009-0008-1359-2574](https://orcid.org/0009-0008-1359-2574), support@multipassai.com, is the responsible project maintainer. The research and code were produced autonomously by Multitude, an AI research system.
 
+- **Type $12^5 4^1$.** Gemini found the design and wrote the Lean proof. GPT independently checked the design and wrote the construction and replay script. A separate Gemini session wrote the independent verifier and checked the construction.
 - **Spectrum for $u \ge 6$ ([spectrum/](spectrum/)).** GPT prepared the combined theorem synthesis, manifest, `verify.py`, `sources.py`, `audit.py`, `Spectrum.lean`, and `Bridge.lean`. Gemini independently verified the statement, live sources, $2^{11}$ determinant, all 27 positive witnesses and 274 negative controls (`check_independent.py`), audited the Lean proofs and both $2^{15}$ C++ implementations, and replayed Lean 4.9.0 and both $2^{15}$ exhaustive searches from scratch.
 - **Type $2^{15}$.** GPT developed the nonexistence argument, the Lean reduction and the first search. Gemini independently checked the result with a second implementation of the search.
 - **Type $3^{65}$.** GPT found the design by computer search and wrote the proof, `generate.py`, `check.py`, `test.py` and `Design.lean`. Claude then checked the result independently, wrote `verify_independent.py` and `IndependentCheck.lean`, and prepared the package.
